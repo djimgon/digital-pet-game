@@ -3,14 +3,13 @@ import type { FormEvent } from 'react'
 import './App.css'
 import type { PetStats } from './types/pet'
 import { Action } from './enums/Action'
-import { PetMood } from './enums/PetMood'
 import {
     INITIAL_PET_STATS,
     PET_MOOD_EMOJIS,
     PET_UPDATE_INTERVAL,
     MAX_STAT_VALUE
 } from './constants/pet'
-import { clampStat } from './utils/pet'
+import { clampStat, getPetMood } from './utils/pet'
 
 
 function App() {
@@ -72,31 +71,7 @@ function App() {
         })
     }
 
-    const getPetMood = (): PetMood => {
-        if (stats.hunger > 70) {
-            return PetMood.HUNGRY
-        }
-
-        if (stats.energy < 30) {
-            return PetMood.TIRED
-        }
-
-        if (stats.happiness < 30) {
-            return PetMood.SAD
-        }
-
-        if (stats.happiness > 80 && stats.energy > 70) {
-            return PetMood.EXCITED
-        }
-
-        if (stats.happiness > 60) {
-            return PetMood.HAPPY
-        }
-
-        return PetMood.CONTENT
-    }
-
-    const currentMood = getPetMood()
+    const currentMood = getPetMood(stats)
 
     return (
         <main className="game-container">
