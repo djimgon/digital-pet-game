@@ -5,12 +5,12 @@ import type { PetStats } from './types/pet'
 import { Action } from './enums/Action'
 import {
     INITIAL_PET_STATS,
-    PET_MOOD_EMOJIS,
     PET_UPDATE_INTERVAL,
     MAX_STAT_VALUE
 } from './constants/pet'
 import { clampStat, getPetMood } from './utils/pet'
 import { PetForm } from './components/PetForm'
+import { PetAvatar } from './components/PetAvatar'
 
 
 function App() {
@@ -86,15 +86,10 @@ function App() {
                 />
             ) : (
                 <div className="game-card">
-                    <h2 className="pet-name">{petName}</h2>
-
-                    <div className="pet-avatar">
-                        {PET_MOOD_EMOJIS[currentMood]}
-                    </div>
-
-                    <div className="pet-mood">
-                        {currentMood}
-                    </div>
+                    <PetAvatar
+                        petName={petName}
+                        mood={currentMood}
+                    />
 
                     <div className="pet-stats">
                         <div className="stat">
