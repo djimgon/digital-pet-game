@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import type { FormEvent } from 'react'
 import './App.css'
 
@@ -23,6 +23,22 @@ function App() {
         happiness: 100,
         energy: 100
     })
+
+    useEffect(() => {
+        if (!isGameStarted) {
+            return
+        }
+
+        const intervalId = setInterval(() => {
+            setStats((prevStats) => ({
+                hunger: Math.min(100, prevStats.hunger + 10),
+                happiness: Math.max(0, prevStats.happiness - 10),
+                energy: Math.min(100, prevStats.energy + 10)
+            }))
+        }, 1000)
+
+        return () => clearInterval(intervalId)
+    }, [isGameStarted])
 
     const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault()
