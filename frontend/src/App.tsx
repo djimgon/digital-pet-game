@@ -10,6 +10,7 @@ import {
     MAX_STAT_VALUE
 } from './constants/pet'
 import { clampStat, getPetMood } from './utils/pet'
+import { PetForm } from './components/PetForm'
 
 
 function App() {
@@ -78,26 +79,11 @@ function App() {
             <h1>Digital Pet Game</h1>
 
             {!isGameStarted ? (
-                <form className="pet-form" onSubmit={handleSubmit}>
-                    <div className="welcome-avatar">
-                        🐣
-                    </div>
-
-                    <h2>Meet your new friend!</h2>
-
-                    <label htmlFor="pet-name">Name your pet</label>
-
-                    <input
-                        id="pet-name"
-                        type="text"
-                        placeholder="Enter your pet's name"
-                        value={petName}
-                        onChange={(event) => setPetName(event.target.value)}
-                        required
-                    />
-
-                    <button type="submit">Start Game</button>
-                </form>
+                <PetForm
+                    petName={petName}
+                    onNameChange={setPetName}
+                    onSubmit={handleSubmit}
+                />
             ) : (
                 <div className="game-card">
                     <h2 className="pet-name">{petName}</h2>
