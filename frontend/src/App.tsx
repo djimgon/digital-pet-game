@@ -1,23 +1,23 @@
 import { useState, useEffect } from 'react'
 import type { FormEvent } from 'react'
 import './App.css'
-import type { PetStats } from './types/pet'
+import type { PetStats as PetStatsData } from './types/pet'
 import { Action } from './enums/Action'
 import {
     INITIAL_PET_STATS,
-    PET_UPDATE_INTERVAL,
-    MAX_STAT_VALUE
+    PET_UPDATE_INTERVAL
 } from './constants/pet'
 import { clampStat, getPetMood } from './utils/pet'
 import { PetForm } from './components/PetForm'
 import { PetAvatar } from './components/PetAvatar'
+import { PetStats } from './components/PetStats'
 
 
 function App() {
     const [petName, setPetName] = useState<string>('')
     const [isGameStarted, setIsGameStarted] = useState<boolean>(false)
 
-    const [stats, setStats] = useState<PetStats>(INITIAL_PET_STATS)
+    const [stats, setStats] = useState<PetStatsData>(INITIAL_PET_STATS)
 
     useEffect(() => {
         if (!isGameStarted) {
@@ -91,43 +91,7 @@ function App() {
                         mood={currentMood}
                     />
 
-                    <div className="pet-stats">
-                        <div className="stat">
-                            <span>Hunger</span>
-                            <span className="stat-value">{stats.hunger}</span>
-
-                            <progress
-                                className="stat-progress hunger-progress"
-                                value={stats.hunger}
-                                max={MAX_STAT_VALUE}
-                                aria-label="Hunger"
-                            />
-                        </div>
-
-                        <div className="stat">
-                            <span>Happiness</span>
-                            <span className="stat-value">{stats.happiness}</span>
-
-                            <progress
-                                className="stat-progress happiness-progress"
-                                value={stats.happiness}
-                                max={MAX_STAT_VALUE}
-                                aria-label="Happiness"
-                            />
-                        </div>
-
-                        <div className="stat">
-                            <span>Energy</span>
-                            <span className="stat-value">{stats.energy}</span>
-
-                            <progress
-                                className="stat-progress energy-progress"
-                                value={stats.energy}
-                                max={MAX_STAT_VALUE}
-                                aria-label="Energy"
-                            />
-                        </div>
-                    </div>
+                    <PetStats stats={stats} />
 
                     <div className="pet-actions">
                         <button
