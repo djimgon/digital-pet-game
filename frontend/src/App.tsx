@@ -11,6 +11,7 @@ import { clampStat, getPetMood } from './utils/pet'
 import { PetForm } from './components/PetForm'
 import { PetAvatar } from './components/PetAvatar'
 import { PetStats } from './components/PetStats'
+import { PetActions } from './components/PetActions'
 
 
 function App() {
@@ -93,31 +94,7 @@ function App() {
 
                     <PetStats stats={stats} />
 
-                    <div className="pet-actions">
-                        <button
-                            id="eat-action"
-                            onClick={() => handleAction(Action.EAT)}
-                        >
-                            <span className="action-icon" aria-hidden="true">🍔</span>
-                            Eat
-                        </button>
-
-                        <button
-                            id="play-action"
-                            onClick={() => handleAction(Action.PLAY)}
-                        >
-                            <span className="action-icon" aria-hidden="true">🎾</span>
-                            Play
-                        </button>
-
-                        <button
-                            id="sleep-action"
-                            onClick={() => handleAction(Action.SLEEP)}
-                        >
-                            <span className="action-icon" aria-hidden="true">🌙</span>
-                            Sleep
-                        </button>
-                    </div>
+                    <PetActions onAction={handleAction} />
                 </div>
             )}
         </main>
