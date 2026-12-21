@@ -124,11 +124,17 @@ function App() {
     const currentMood = getPetMood()
 
     return (
-        <>
+        <main className="game-container">
             <h1>Digital Pet Game</h1>
 
             {!isGameStarted ? (
-                <form onSubmit={handleSubmit}>
+                <form className="pet-form" onSubmit={handleSubmit}>
+                    <div className="welcome-avatar">
+                        🐣
+                    </div>
+
+                    <h2>Meet your new friend!</h2>
+
                     <label htmlFor="pet-name">Name your pet</label>
 
                     <input
@@ -143,7 +149,7 @@ function App() {
                     <button type="submit">Start Game</button>
                 </form>
             ) : (
-                <div>
+                <div className="game-card">
                     <h2 className="pet-name">{petName}</h2>
 
                     <div className="pet-avatar">
@@ -158,16 +164,37 @@ function App() {
                         <div className="stat">
                             <span>Hunger</span>
                             <span className="stat-value">{stats.hunger}</span>
+
+                            <progress
+                                className="stat-progress hunger-progress"
+                                value={stats.hunger}
+                                max={100}
+                                aria-label="Hunger"
+                            />
                         </div>
 
                         <div className="stat">
                             <span>Happiness</span>
                             <span className="stat-value">{stats.happiness}</span>
+
+                            <progress
+                                className="stat-progress happiness-progress"
+                                value={stats.happiness}
+                                max={100}
+                                aria-label="Happiness"
+                            />
                         </div>
 
                         <div className="stat">
                             <span>Energy</span>
                             <span className="stat-value">{stats.energy}</span>
+
+                            <progress
+                                className="stat-progress energy-progress"
+                                value={stats.energy}
+                                max={100}
+                                aria-label="Energy"
+                            />
                         </div>
                     </div>
 
@@ -176,6 +203,7 @@ function App() {
                             id="eat-action"
                             onClick={() => handleAction(Action.EAT)}
                         >
+                            <span className="action-icon" aria-hidden="true">🍔</span>
                             Eat
                         </button>
 
@@ -183,6 +211,7 @@ function App() {
                             id="play-action"
                             onClick={() => handleAction(Action.PLAY)}
                         >
+                            <span className="action-icon" aria-hidden="true">🎾</span>
                             Play
                         </button>
 
@@ -190,12 +219,13 @@ function App() {
                             id="sleep-action"
                             onClick={() => handleAction(Action.SLEEP)}
                         >
+                            <span className="action-icon" aria-hidden="true">🌙</span>
                             Sleep
                         </button>
                     </div>
                 </div>
             )}
-        </>
+        </main>
     )
 }
 

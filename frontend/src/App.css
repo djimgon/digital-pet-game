@@ -1,0 +1,381 @@
+/* Global styles */
+
+:root {
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+    color: #28243d;
+    background: #f5f3ff;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background:
+            radial-gradient(circle at 10% 10%, #e0e7ff, transparent 40%),
+            radial-gradient(circle at 90% 90%, #fce7f3, transparent 40%),
+            #f5f3ff;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #a78bfa;
+    outline-offset: 4px;
+}
+
+
+/* Main layout */
+
+.game-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 32px 20px;
+}
+
+.game-container h1 {
+    margin: 0 0 28px;
+    font-size: clamp(28px, 5vw, 36px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    text-align: center;
+}
+
+
+/* Shared card styles */
+
+.pet-form,
+.game-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 32px;
+    background: #ffffff;
+    border: 1px solid #ffffff;
+    border-radius: 28px;
+    box-shadow:
+            0 20px 60px rgba(76, 29, 149, 0.12),
+            0 4px 12px rgba(76, 29, 149, 0.04);
+    animation: card-appear 0.4s ease-out;
+}
+
+
+/* Welcome screen */
+
+.pet-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.welcome-avatar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 8px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #ede9fe, #fce7f3);
+    font-size: 76px;
+    animation: pet-float 3s ease-in-out infinite;
+}
+
+.pet-form h2 {
+    margin: 0 0 12px;
+    font-size: 24px;
+    text-align: center;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.pet-form label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.pet-form input {
+    width: 100%;
+    padding: 16px;
+    border: 2px solid #e9e5f3;
+    border-radius: 14px;
+    background: #faf9ff;
+    color: #28243d;
+    transition: border-color 0.2s ease;
+}
+
+.pet-form input::placeholder {
+    color: #9691a8;
+}
+
+.pet-form input:focus {
+    border-color: #8b5cf6;
+}
+
+.pet-form button {
+    margin-top: 6px;
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+    color: #ffffff;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(124, 58, 237, 0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pet-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(124, 58, 237, 0.3);
+}
+
+.pet-form button:active {
+    transform: scale(0.98);
+}
+
+
+/* Game screen */
+
+.game-card {
+    text-align: center;
+}
+
+.pet-name {
+    margin: 0 0 20px;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    overflow-wrap: anywhere;
+}
+
+.pet-avatar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #ede9fe, #fce7f3);
+    font-size: 88px;
+    animation: pet-float 3s ease-in-out infinite;
+}
+
+.pet-mood {
+    display: inline-block;
+    padding: 8px 18px;
+    margin-bottom: 28px;
+    border-radius: 20px;
+    background: #ede9fe;
+    color: #6d28d9;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+
+/* Pet statistics */
+
+.pet-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    margin-bottom: 24px;
+    border: 1px solid #f0edf5;
+    border-radius: 20px;
+    background: #faf9ff;
+}
+
+.stat {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.stat-value {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-progress {
+    grid-column: 1 / -1;
+    appearance: none;
+    width: 100%;
+    height: 12px;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #eeebf4;
+    color: var(--progress-color);
+}
+
+.hunger-progress {
+    --progress-color: #f97316;
+}
+
+.happiness-progress {
+    --progress-color: #ec4899;
+}
+
+.energy-progress {
+    --progress-color: #10b981;
+}
+
+.stat-progress::-webkit-progress-bar {
+    background: #eeebf4;
+    border-radius: 10px;
+}
+
+.stat-progress::-webkit-progress-value {
+    background: var(--progress-color);
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+.stat-progress::-moz-progress-bar {
+    background: var(--progress-color);
+    border-radius: 10px;
+}
+
+
+/* Action buttons */
+
+.pet-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.pet-actions button {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 8px;
+    border: none;
+    border-radius: 16px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.action-icon {
+    font-size: 28px;
+    line-height: 1.2;
+}
+
+.pet-actions button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+}
+
+.pet-actions button:active {
+    transform: scale(0.95);
+}
+
+#eat-action {
+    background: #fff1e6;
+    color: #c2410c;
+}
+
+#play-action {
+    background: #fce7f3;
+    color: #be185d;
+}
+
+#sleep-action {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+
+/* Animations */
+
+@keyframes pet-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes card-appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Responsive design */
+
+@media (max-width: 480px) {
+    .game-container {
+        padding: 24px 16px;
+    }
+
+    .pet-form,
+    .game-card {
+        padding: 24px;
+        border-radius: 22px;
+    }
+
+    .pet-avatar {
+        width: 140px;
+        height: 140px;
+        font-size: 76px;
+    }
+
+    .pet-stats {
+        padding: 16px;
+    }
+
+    .pet-actions {
+        gap: 8px;
+    }
+
+    .pet-actions button {
+        padding: 14px 6px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
