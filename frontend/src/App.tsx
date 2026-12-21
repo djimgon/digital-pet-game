@@ -4,26 +4,20 @@ import './App.css'
 import type { PetStats } from './types/pet'
 import { Action } from './enums/Action'
 import { PetMood } from './enums/PetMood'
+import {
+    INITIAL_PET_STATS,
+    PET_MOOD_EMOJIS,
+    PET_UPDATE_INTERVAL,
+    MIN_STAT_VALUE,
+    MAX_STAT_VALUE
+} from './constants/pet'
 
-const PET_MOOD_EMOJIS: Record<PetMood, string> = {
-    [PetMood.HAPPY]: '😊',
-    [PetMood.EXCITED]: '🤩',
-    [PetMood.CONTENT]: '😌',
-    [PetMood.SAD]: '😢',
-    [PetMood.TIRED]: '😴',
-    [PetMood.SICK]: '🤒',
-    [PetMood.HUNGRY]: '🤤'
-}
 
 function App() {
     const [petName, setPetName] = useState<string>('')
     const [isGameStarted, setIsGameStarted] = useState<boolean>(false)
 
-    const [stats, setStats] = useState<PetStats>({
-        hunger: 0,
-        happiness: 100,
-        energy: 100
-    })
+    const [stats, setStats] = useState<PetStats>(INITIAL_PET_STATS)
 
     useEffect(() => {
         if (!isGameStarted) {
@@ -32,11 +26,11 @@ function App() {
 
         const intervalId = setInterval(() => {
             setStats((prevStats) => ({
-                hunger: Math.min(100, prevStats.hunger + 10),
-                happiness: Math.max(0, prevStats.happiness - 10),
-                energy: Math.min(100, prevStats.energy + 10)
+                hunger: Math.min(MAX_STAT_VALUE, prevStats.hunger + 10),
+                happiness: Math.max(MIN_STAT_VALUE, prevStats.happiness - 10),
+                energy: Math.min(MAX_STAT_VALUE, prevStats.energy + 10)
             }))
-        }, 1000)
+        }, PET_UPDATE_INTERVAL)
 
         return () => clearInterval(intervalId)
     }, [isGameStarted])
@@ -57,22 +51,22 @@ function App() {
                 case Action.EAT:
                     return {
                         ...prevStats,
-                        hunger: Math.max(0, prevStats.hunger - 20),
-                        energy: Math.min(100, prevStats.energy + 10)
+                        hunger: Math.max(MIN_STAT_VALUE, prevStats.hunger - 20),
+                        energy: Math.min(MAX_STAT_VALUE, prevStats.energy + 10)
                     }
 
                 case Action.PLAY:
                     return {
                         ...prevStats,
-                        happiness: Math.min(100, prevStats.happiness + 20),
-                        energy: Math.max(0, prevStats.energy - 15)
+                        happiness: Math.min(MAX_STAT_VALUE, prevStats.happiness + 20),
+                        energy: Math.max(MIN_STAT_VALUE, prevStats.energy - 15)
                     }
 
                 case Action.SLEEP:
                     return {
                         ...prevStats,
-                        hunger: Math.min(100, prevStats.hunger + 10),
-                        energy: Math.min(100, prevStats.energy + 25)
+                        hunger: Math.min(MAX_STAT_VALUE, prevStats.hunger + 10),
+                        energy: Math.min(MAX_STAT_VALUE, prevStats.energy + 25)
                     }
             }
         })
@@ -149,7 +143,7 @@ function App() {
                             <progress
                                 className="stat-progress hunger-progress"
                                 value={stats.hunger}
-                                max={100}
+                                max={MAX_STAT_VALUE}
                                 aria-label="Hunger"
                             />
                         </div>
@@ -161,7 +155,7 @@ function App() {
                             <progress
                                 className="stat-progress happiness-progress"
                                 value={stats.happiness}
-                                max={100}
+                                max={MAX_STAT_VALUE}
                                 aria-label="Happiness"
                             />
                         </div>
@@ -173,7 +167,7 @@ function App() {
                             <progress
                                 className="stat-progress energy-progress"
                                 value={stats.energy}
-                                max={100}
+                                max={MAX_STAT_VALUE}
                                 aria-label="Energy"
                             />
                         </div>
