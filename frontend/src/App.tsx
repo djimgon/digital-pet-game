@@ -8,6 +8,26 @@ enum Action {
     SLEEP = 'SLEEP'
 }
 
+enum PetMood {
+    HAPPY = 'HAPPY',
+    EXCITED = 'EXCITED',
+    CONTENT = 'CONTENT',
+    SAD = 'SAD',
+    TIRED = 'TIRED',
+    SICK = 'SICK',
+    HUNGRY = 'HUNGRY'
+}
+
+const PET_MOOD_EMOJIS: Record<PetMood, string> = {
+    [PetMood.HAPPY]: '😊',
+    [PetMood.EXCITED]: '🤩',
+    [PetMood.CONTENT]: '😌',
+    [PetMood.SAD]: '😢',
+    [PetMood.TIRED]: '😴',
+    [PetMood.SICK]: '🤒',
+    [PetMood.HUNGRY]: '🤤'
+}
+
 interface PetStats {
     hunger: number
     happiness: number
@@ -77,6 +97,32 @@ function App() {
         })
     }
 
+    const getPetMood = (): PetMood => {
+        if (stats.hunger > 70) {
+            return PetMood.HUNGRY
+        }
+
+        if (stats.energy < 30) {
+            return PetMood.TIRED
+        }
+
+        if (stats.happiness < 30) {
+            return PetMood.SAD
+        }
+
+        if (stats.happiness > 80 && stats.energy > 70) {
+            return PetMood.EXCITED
+        }
+
+        if (stats.happiness > 60) {
+            return PetMood.HAPPY
+        }
+
+        return PetMood.CONTENT
+    }
+
+    const currentMood = getPetMood()
+
     return (
         <>
             <h1>Digital Pet Game</h1>
@@ -99,6 +145,14 @@ function App() {
             ) : (
                 <div>
                     <h2 className="pet-name">{petName}</h2>
+
+                    <div className="pet-avatar">
+                        {PET_MOOD_EMOJIS[currentMood]}
+                    </div>
+
+                    <div className="pet-mood">
+                        {currentMood}
+                    </div>
 
                     <div className="pet-stats">
                         <div className="stat">
