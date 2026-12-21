@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import type { FormEvent } from 'react'
 import './App.css'
+import type { PetStats } from './types/pet'
 
 enum Action {
     EAT = 'EAT',
@@ -26,12 +27,6 @@ const PET_MOOD_EMOJIS: Record<PetMood, string> = {
     [PetMood.TIRED]: '😴',
     [PetMood.SICK]: '🤒',
     [PetMood.HUNGRY]: '🤤'
-}
-
-interface PetStats {
-    hunger: number
-    happiness: number
-    energy: number
 }
 
 function App() {
