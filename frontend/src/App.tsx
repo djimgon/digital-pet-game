@@ -8,9 +8,9 @@ import {
     INITIAL_PET_STATS,
     PET_MOOD_EMOJIS,
     PET_UPDATE_INTERVAL,
-    MIN_STAT_VALUE,
     MAX_STAT_VALUE
 } from './constants/pet'
+import { clampStat } from './utils/pet'
 
 
 function App() {
@@ -26,9 +26,9 @@ function App() {
 
         const intervalId = setInterval(() => {
             setStats((prevStats) => ({
-                hunger: Math.min(MAX_STAT_VALUE, prevStats.hunger + 10),
-                happiness: Math.max(MIN_STAT_VALUE, prevStats.happiness - 10),
-                energy: Math.min(MAX_STAT_VALUE, prevStats.energy + 10)
+                hunger: clampStat(prevStats.hunger + 10),
+                happiness: clampStat(prevStats.happiness - 10),
+                energy: clampStat(prevStats.energy + 10)
             }))
         }, PET_UPDATE_INTERVAL)
 
@@ -51,22 +51,22 @@ function App() {
                 case Action.EAT:
                     return {
                         ...prevStats,
-                        hunger: Math.max(MIN_STAT_VALUE, prevStats.hunger - 20),
-                        energy: Math.min(MAX_STAT_VALUE, prevStats.energy + 10)
+                        hunger: clampStat(prevStats.hunger - 20),
+                        energy: clampStat(prevStats.energy + 10)
                     }
 
                 case Action.PLAY:
                     return {
                         ...prevStats,
-                        happiness: Math.min(MAX_STAT_VALUE, prevStats.happiness + 20),
-                        energy: Math.max(MIN_STAT_VALUE, prevStats.energy - 15)
+                        happiness: clampStat(prevStats.happiness + 20),
+                        energy: clampStat(prevStats.energy - 15)
                     }
 
                 case Action.SLEEP:
                     return {
                         ...prevStats,
-                        hunger: Math.min(MAX_STAT_VALUE, prevStats.hunger + 10),
-                        energy: Math.min(MAX_STAT_VALUE, prevStats.energy + 25)
+                        hunger: clampStat(prevStats.hunger + 10),
+                        energy: clampStat(prevStats.energy + 25)
                     }
             }
         })
